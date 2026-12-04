@@ -1,6 +1,7 @@
 pandas
 numpy
 scikit-learn
+scipy
 xgboost
 imbalanced-learn
 river
@@ -12,3 +13,5 @@ shap
 pyyaml
 pytest
 pyarrow
+python-pptx
+reportlab
