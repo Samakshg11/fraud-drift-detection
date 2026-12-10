@@ -5,6 +5,7 @@ annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
 appdirs==1.4.4
+appscript==1.5.0
 certifi==2026.11.20
 cffi==2.1.1
 charset-normalizer==3.5.3
@@ -16,6 +17,7 @@ cycler==0.12.1
 defusedxml==0.7.1
 deprecation==2.1.0
 distro==1.9.0
+docx2pdf==0.1.8
 dynaconf==3.3.5
 evidently==0.7.23
 filelock==4.3.0
@@ -65,6 +67,7 @@ pyparsing==3.3.3
 pypdf==7.1.1
 pytest==9.2.0
 python-dateutil==4.0.0
+python-docx==1.2.0
 python-dotenv==1.2.4
 python-pptx==1.0.2
 regex==2026.11.19

@@ -119,3 +119,17 @@ safe to replace**. The owning teammate may replace them without touching Role 2.
 - Never commit raw/interim/processed data, models, logs or secrets.
 
 See `docs/experiment_log.md` for the run log and outstanding decisions.
+
+## Project report
+
+The formal CSE339 report is `docs/project_report.docx` (and the matching
+`docs/project_report.pdf`). Regenerate it with:
+
+```bash
+venv/bin/python scripts/report_figures.py   # black-and-white diagrams and charts
+venv/bin/python scripts/make_report.py      # builds DOCX and PDF, resolves TOC pages
+```
+
+The report follows the required headings, Times New Roman 12 pt body, 1.5
+spacing, justified text, 16/14 pt headings and monochrome tables/figures.
+PDF conversion uses Microsoft Word on macOS; the DOCX itself is the deliverable.

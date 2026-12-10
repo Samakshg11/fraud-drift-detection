@@ -14,4 +14,7 @@ pyyaml
 pytest
 pyarrow
 python-pptx
+python-docx
+docx2pdf
+pypdf
 reportlab
