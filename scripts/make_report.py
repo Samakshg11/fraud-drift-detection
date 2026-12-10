@@ -336,9 +336,9 @@ class Report:
 
     def h1(self, number, title, *, page_break=True, toc=True):
         label = f"{number} {title}".strip() if number else title
-        if page_break:
-            self.doc.add_page_break()
         p = self.doc.add_paragraph(style="Heading 1")
+        if page_break:
+            p.paragraph_format.page_break_before = True
         run = p.add_run(label)
         set_run_font(run, size=16, bold=True)
         if toc:
@@ -417,10 +417,7 @@ class Report:
                 p.paragraph_format.line_spacing = 1.0
                 p.paragraph_format.space_after = Pt(0)
                 self._rich(p, str(text), size=font_size)
-        # keep a small gap after the table
-        spacer = self.doc.add_paragraph()
-        spacer.paragraph_format.space_after = Pt(0)
-        spacer.paragraph_format.line_spacing = 1.0
+        # Word tables have no native space-after; the next paragraph supplies it.
         return table
 
     def figure(self, filename, caption, *, width_cm=15.4):
@@ -511,8 +508,8 @@ class Report:
         set_run_font(run, size=12)
 
     def abstract(self):
-        self.doc.add_page_break()
         p = self.doc.add_paragraph(style="Heading 1")
+        p.paragraph_format.page_break_before = True
         run = p.add_run("Abstract")
         set_run_font(run, size=16, bold=True)
 
@@ -557,8 +554,8 @@ class Report:
         return str(page) if page is not None else "—"
 
     def toc(self):
-        self.doc.add_page_break()
         p = self.doc.add_paragraph(style="Heading 1")
+        p.paragraph_format.page_break_before = True
         run = p.add_run("Table of Contents")
         set_run_font(run, size=16, bold=True)
 
@@ -578,8 +575,8 @@ class Report:
             set_run_font(run, size=12, bold=(entry["level"] == 1))
 
     def list_of(self, kind, title):
-        self.doc.add_page_break()
         p = self.doc.add_paragraph(style="Heading 1")
+        p.paragraph_format.page_break_before = True
         run = p.add_run(title)
         set_run_font(run, size=16, bold=True)
         for entry in self.entries:
